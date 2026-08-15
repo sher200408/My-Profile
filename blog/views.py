@@ -83,5 +83,11 @@ def Project(request):
 
     return render(request, 'projects.html', context)
 
-def Blog(request):
+def Blog_article(request):
     return render(request,'blog-article.html')
+
+def Blog(request):
+    return render(request,'blog.html')
+
+def Case_Study(request):
+    return render(request,'case-study.html')
