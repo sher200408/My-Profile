@@ -16,6 +16,8 @@ class Post(models.Model):
         return self.name
 
 
+
+
 class Projects(models.Model):
 
     CATEGORY_CHOIES=[
@@ -28,6 +30,7 @@ class Projects(models.Model):
     slug = models.SlugField(unique=True,blank=True)
     description = models.TextField()
     image = models.ImageField(upload_to='static/images/')
+    tools = models.ManyToManyField('Tool', blank=True)
     category = models.CharField(max_length=20,choices=CATEGORY_CHOIES)
     link = models.URLField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -35,7 +38,14 @@ class Projects(models.Model):
     def save(self,*args,**kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
-            super().save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title
+
+
+class Tool(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.name
